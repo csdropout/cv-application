@@ -1,0 +1,29 @@
+.main-content {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  justify-content: center;
+}
+
+.page {
+  width: 210mm;
+  min-height: 297mm;
+  background: white;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  padding: 15mm;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  background-color: #e6e6e6;
+  gap: 1rem;
+  padding: 1rem;
+  max-width: 500px;
+}
+
+.sidebar-button {
+  height: 3rem;
+  background-color: white;
+  border: none;
+  border-radius: 10px;
+}
