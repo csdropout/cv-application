@@ -8,7 +8,7 @@ export default function ProjectsForm() {
   });
 
   return (
-    <div className="dropdown-content">
+    <>
       <form>
         <div className="form-header">
           <h2>Project #{1}</h2>
@@ -29,6 +29,6 @@ export default function ProjectsForm() {
       </form>
       <button>Add project</button>
       <button>Delete project</button>
-    </div>
+    </>
   );
 }

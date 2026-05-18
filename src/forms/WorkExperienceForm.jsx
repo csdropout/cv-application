@@ -10,7 +10,7 @@ export default function WorkExperienceForm() {
   });
 
   return (
-    <div className="dropdown-content">
+    <>
       <form>
         <div className="form-header">
           <h2>Education #{1}</h2>
@@ -37,6 +37,6 @@ export default function WorkExperienceForm() {
           <textarea rows="4" />
         </div>
       </form>
-    </div>
+    </>
   );
 }

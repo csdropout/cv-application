@@ -64,11 +64,11 @@ export default function FormSidebar() {
 
 function Section({ title, children, isVisible, onClick }) {
   return (
-    <>
+    <div className="form-section">
       <button className="sidebar-button" onClick={onClick}>
         {title}
       </button>
-      <>{isVisible && children}</>
-    </>
+      {isVisible && <div className="dropdown-content">{children}</div>}
+    </div>
   );
 }

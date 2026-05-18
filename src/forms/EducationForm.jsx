@@ -10,7 +10,7 @@ export default function EducationForm() {
   });
 
   return (
-    <div className="dropdown-content">
+    <>
       <form>
         <div className="form-header">
           <h2>Education #{1}</h2>
@@ -38,6 +38,6 @@ export default function EducationForm() {
         </div>
       </form>
       <button>Add education</button>
-    </div>
+    </>
   );
 }
