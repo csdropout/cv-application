@@ -1,7 +1,7 @@
 import Page from "./Page.jsx";
 import Header from "./Header.jsx";
 import "./App.css";
-import Sidebar from "./Sidebar.jsx";
+import FormSidebar from "./FormSidebar.jsx";
 
 export default App;
 
@@ -10,7 +10,7 @@ function App() {
     <div>
       <Header />
       <div className="main-content">
-        <Sidebar />
+        <FormSidebar />
         <Page />
       </div>
     </div>

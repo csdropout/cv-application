@@ -12,7 +12,7 @@
   padding: 15mm;
 }
 
-.sidebar {
+.form-sidebar {
   display: flex;
   flex-direction: column;
   background-color: #e6e6e6;
