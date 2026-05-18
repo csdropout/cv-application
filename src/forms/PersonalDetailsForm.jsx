@@ -1,41 +1,9 @@
 import { useState } from "react";
 
-export default function PersonalDetailsForm() {
-  const [details, setDetails] = useState({
-    name: "",
-    phone: "",
-    email: "",
-    portfolio: "",
-  });
-
-  function handleNameChange(e) {
-    setDetails({
-      ...details,
-      name: e.target.value,
-    });
-  }
-
-  function handlePhoneChange(e) {
-    setDetails({
-      ...details,
-      phone: e.target.value,
-    });
-  }
-
-  function handleEmailChange(e) {
-    setDetails({
-      ...details,
-      email: e.target.value,
-    });
-  }
-
-  function handlePortfolioChange(e) {
-    setDetails({
-      ...details,
-      portfolio: e.target.value,
-    });
-  }
-
+export default function PersonalDetailsForm({
+  details,
+  updatePersonalDetails,
+}) {
   return (
     <form>
       <div className="form-row">
@@ -45,7 +13,7 @@ export default function PersonalDetailsForm() {
           id="name"
           name="name"
           value={details.name}
-          onChange={handleNameChange}
+          onChange={(e) => updatePersonalDetails(e, "name")}
         />
       </div>
       <div className="form-row">
@@ -55,7 +23,7 @@ export default function PersonalDetailsForm() {
           id="phone"
           name="phone"
           value={details.phone}
-          onChange={handlePhoneChange}
+          onChange={(e) => updatePersonalDetails(e, "phone")}
         />
       </div>
       <div className="form-row">
@@ -65,7 +33,7 @@ export default function PersonalDetailsForm() {
           id="email"
           name="email"
           value={details.email}
-          onChange={handleEmailChange}
+          onChange={(e) => updatePersonalDetails(e, "email")}
         />
       </div>
       <div className="form-row">
@@ -75,7 +43,7 @@ export default function PersonalDetailsForm() {
           id="portfolio"
           name="portfolio"
           value={details.portfolio}
-          onChange={handlePortfolioChange}
+          onChange={(e) => updatePersonalDetails(e, "portfolio")}
           placeholder="https://github.com/csdropout"
         />
       </div>

@@ -5,7 +5,10 @@ import ProjectsForm from "./forms/ProjectsForm.jsx";
 import SkillsForm from "./forms/SkillsForm.jsx";
 import WorkExperienceForm from "./forms/WorkExperienceForm.jsx";
 
-export default function FormSidebar() {
+export default function FormSidebar({
+  personalDetails,
+  updatePersonalDetails,
+}) {
   const [isSectionVisible, setIsSectionVisible] = useState({
     personal: true,
     education: false,
@@ -28,7 +31,10 @@ export default function FormSidebar() {
         onClick={() => toggleSectionVisibility("personal")}
         isVisible={isSectionVisible["personal"]}
       >
-        <PersonalDetailsForm />
+        <PersonalDetailsForm
+          details={personalDetails}
+          updatePersonalDetails={updatePersonalDetails}
+        />
       </Section>
       <Section
         title="Education"
