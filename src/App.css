@@ -26,15 +26,12 @@
   background-color: white;
   border: none;
   border-radius: 10px;
+  width: 100%;
 }
 
 .form-header {
   display: flex;
   justify-content: space-between;
-}
-
-.form-section button {
-  width: 100%;
 }
 
 form {
