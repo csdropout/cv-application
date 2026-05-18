@@ -8,6 +8,8 @@ import WorkExperienceForm from "./forms/WorkExperienceForm.jsx";
 export default function FormSidebar({
   personalDetails,
   updatePersonalDetails,
+  education,
+  updateEducation,
 }) {
   const [isSectionVisible, setIsSectionVisible] = useState({
     personal: true,
@@ -41,7 +43,10 @@ export default function FormSidebar({
         onClick={() => toggleSectionVisibility("education")}
         isVisible={isSectionVisible["education"]}
       >
-        <EducationForm />
+        <EducationForm
+          education={education}
+          updateEducation={updateEducation}
+        />
       </Section>
       <Section
         title="Work Experience"
