@@ -6,7 +6,7 @@ import SkillsForm from "./forms/SkillsForm.jsx";
 import WorkExperienceForm from "./forms/WorkExperienceForm.jsx";
 
 export default function FormSidebar() {
-  const [visibleSections, setVisibleSections] = useState({
+  const [isSectionVisible, setIsSectionVisible] = useState({
     personal: true,
     education: false,
     experience: false,
@@ -14,18 +14,61 @@ export default function FormSidebar() {
     skills: false,
   });
 
+  function toggleSectionVisibility(sectionName) {
+    setIsSectionVisible({
+      ...isSectionVisible,
+      [sectionName]: !isSectionVisible[sectionName],
+    });
+  }
+
   return (
     <div className="form-sidebar">
-      <button className="sidebar-button">Personal Details</button>
-      <PersonalDetailsForm />
-      <button className="sidebar-button">Education</button>
-      <EducationForm />
-      <button className="sidebar-button">Work Experience</button>
-      <WorkExperienceForm />
-      <button className="sidebar-button">Projects</button>
-      <ProjectsForm />
-      <button className="sidebar-button">Skills</button>
-      <SkillsForm />
+      <Section
+        title="Personal Details"
+        onClick={() => toggleSectionVisibility("personal")}
+        isVisible={isSectionVisible["personal"]}
+      >
+        <PersonalDetailsForm />
+      </Section>
+      <Section
+        title="Education"
+        onClick={() => toggleSectionVisibility("education")}
+        isVisible={isSectionVisible["education"]}
+      >
+        <EducationForm />
+      </Section>
+      <Section
+        title="Work Experience"
+        onClick={() => toggleSectionVisibility("experience")}
+        isVisible={isSectionVisible["experience"]}
+      >
+        <WorkExperienceForm />
+      </Section>
+      <Section
+        title="Projects"
+        onClick={() => toggleSectionVisibility("projects")}
+        isVisible={isSectionVisible["projects"]}
+      >
+        <ProjectsForm />
+      </Section>
+      <Section
+        title="Skills"
+        onClick={() => toggleSectionVisibility("skills")}
+        isVisible={isSectionVisible["skills"]}
+      >
+        <SkillsForm />
+      </Section>
     </div>
+  );
+}
+
+function Section({ title, children, isVisible, onClick }) {
+  return (
+    <>
+      <button className="sidebar-button" onClick={onClick}>
+        {title}
+      </button>
+      <>{isVisible && children}</>
+    </>
   );
 }
