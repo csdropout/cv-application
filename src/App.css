@@ -28,6 +28,15 @@
   border-radius: 10px;
 }
 
+.form-header {
+  display: flex;
+  justify-content: space-between;
+}
+
+.form-section button {
+  width: 100%;
+}
+
 form {
   display: flex;
   flex-direction: column;
@@ -48,19 +57,22 @@ form {
   padding-left: 0.5rem;
 }
 
-/* .dropdown-content {
-  display: none;
-} */
-
-/* .dropdown-content.show {
-  display: block;
-} */
-
 textarea {
   resize: vertical;
 }
 
-.form-header {
-  display: flex;
-  justify-content: space-between;
+.dropdown-content {
+  animation: 0.5s slide-down;
+}
+
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
