@@ -25,7 +25,7 @@ export default function EducationForm({
           <input
             type="text"
             value={edu.institution}
-            onChange={(e) => updateEducation(e, 0, "institution")}
+            onChange={(e) => updateEducation(e, edu.id, "institution")}
           />
         </div>
         <div className="form-row">
@@ -33,7 +33,7 @@ export default function EducationForm({
           <input
             type="text"
             value={edu.field}
-            onChange={(e) => updateEducation(e, 0, "field")}
+            onChange={(e) => updateEducation(e, edu.id, "field")}
           />
         </div>
         <div className="form-row">
@@ -41,7 +41,7 @@ export default function EducationForm({
           <input
             type="text"
             value={edu.grade}
-            onChange={(e) => updateEducation(e, 0, "grade")}
+            onChange={(e) => updateEducation(e, edu.id, "grade")}
           />
         </div>
         <div className="form-row">
@@ -49,7 +49,7 @@ export default function EducationForm({
           <input
             type="date"
             value={edu.startDate}
-            onChange={(e) => updateEducation(e, 0, "startDate")}
+            onChange={(e) => updateEducation(e, edu.id, "startDate")}
           />
         </div>
         <div className="form-row">
@@ -57,7 +57,7 @@ export default function EducationForm({
           <input
             type="date"
             value={edu.endDate}
-            onChange={(e) => updateEducation(e, 0, "endDate")}
+            onChange={(e) => updateEducation(e, edu.id, "endDate")}
           />
         </div>
         {index === education.length - 1 && (

@@ -30,14 +30,14 @@ function App() {
     },
   ]);
 
-  function updateEducation(e, index, section) {
-    const updated = education.map((ed, i) => {
-      if (i === index) {
-        const copy = education[index];
+  function updateEducation(e, id, section) {
+    const updated = education.map((edu) => {
+      if (edu.id === id) {
+        const copy = { ...edu };
         copy[section] = e.target.value;
         return copy;
       } else {
-        return ed;
+        return edu;
       }
     });
     setEducation(updated);
