@@ -96,3 +96,39 @@ textarea {
   border-radius: 50%;
   cursor: pointer;
 }
+
+.cv-header {
+  text-align: center;
+  margin-bottom: 1rem;
+  /* border-bottom: 1px black solid; */
+}
+
+.cv-contact-details {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+}
+
+.cv-section-heading {
+  width: 100%;
+  border-bottom: 1px solid black;
+}
+
+.cv-item {
+  margin-bottom: 1rem;
+}
+
+.cv-item-header {
+  display: flex;
+  justify-content: space-between;
+}
+
+.cv-description {
+  white-space: pre-wrap;
+}
+
+.cv-skill-list {
+  margin-top: 1rem;
+  gap: 1rem;
+  column-count: 3;
+}

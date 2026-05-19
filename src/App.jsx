@@ -180,7 +180,13 @@ function App() {
           addSkill={addSkill}
           deleteSkill={deleteSkill}
         />
-        <Page />
+        <Page
+          personalDetails={personalDetails}
+          education={education}
+          experience={experience}
+          projects={projects}
+          skills={skills}
+        />
       </div>
     </div>
   );
