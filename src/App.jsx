@@ -141,6 +141,22 @@ function App() {
     setExperience(experience.filter((exp) => exp.id !== id));
   }
 
+  const [skills, setSkills] = useState([]);
+
+  function addSkill(name) {
+    setSkills([
+      ...skills,
+      {
+        id: crypto.randomUUID(),
+        name,
+      },
+    ]);
+  }
+
+  function deleteSkill(id) {
+    setSkills(skills.filter((skill) => skill.id !== id));
+  }
+
   return (
     <div>
       <Header />
@@ -160,6 +176,9 @@ function App() {
           updateProject={updateProject}
           addProject={addProject}
           deleteProject={deleteProject}
+          skills={skills}
+          addSkill={addSkill}
+          deleteSkill={deleteSkill}
         />
         <Page />
       </div>
