@@ -10,13 +10,13 @@ export default function SkillsForm({ skills, addSkill, deleteSkill }) {
 
   const skillItems = skills.map((skill) => {
     return (
-      <li key={skill.id}>
+      <li className="skill-item" key={skill.id}>
         <span>{skill.name}</span>
         <button
           className="delete-skill-button"
           onClick={() => deleteSkill(skill.id)}
         >
-          x
+          X
         </button>
       </li>
     );
@@ -27,12 +27,12 @@ export default function SkillsForm({ skills, addSkill, deleteSkill }) {
       <form onSubmit={(e) => submitHandler(e)}>
         <div>
           <input id="skill-input" type="text" />
-          <button type="submit" className="delete-skill-button">
+          <button type="submit" className="add-skill-button">
             Add
           </button>
         </div>
       </form>
-      <ul>{skillItems}</ul>
+      <ul className="skill-list">{skillItems}</ul>
     </>
   );
 }

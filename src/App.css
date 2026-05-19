@@ -73,3 +73,26 @@ textarea {
     transform: translateY(0);
   }
 }
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  list-style-type: none;
+  gap: 1rem;
+  padding-inline: 1rem;
+}
+
+.skill-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid black;
+  border-radius: 15px;
+  padding: 0.5rem;
+}
+
+.delete-skill-button {
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
