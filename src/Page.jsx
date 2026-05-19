@@ -85,22 +85,30 @@ function Page({ personalDetails, education, experience, projects, skills }) {
         </div>
         {personalDetails.portfolio && <span>{personalDetails.portfolio}</span>}
       </div>
-      <div className="cv-education">
-        <h1 className="cv-section-heading">Education</h1>
-        {educationItems}
-      </div>
-      <div className="cv-experience">
-        <h1 className="cv-section-heading">Experience</h1>
-        {experienceItems}
-      </div>
-      <div className="cv-projects">
-        <h1 className="cv-section-heading">Projects</h1>
-        {projectItems}
-      </div>
-      <div className="cv-skills">
-        <h1 className="cv-section-heading">Skills</h1>
-        <ul className="cv-skill-list">{skillItems}</ul>
-      </div>
+      {education.some((edu) => edu.institution !== "") && (
+        <div className="cv-education">
+          <h1 className="cv-section-heading">Education</h1>
+          {educationItems}
+        </div>
+      )}
+      {experience.some((exp) => exp.role !== "") && (
+        <div className="cv-experience">
+          <h1 className="cv-section-heading">Experience</h1>
+          {experienceItems}
+        </div>
+      )}
+      {projects.some((proj) => proj.title !== "") && (
+        <div className="cv-projects">
+          <h1 className="cv-section-heading">Projects</h1>
+          {projectItems}
+        </div>
+      )}
+      {skills.some((s) => s.name !== "") && (
+        <div className="cv-skills">
+          <h1 className="cv-section-heading">Skills</h1>
+          <ul className="cv-skill-list">{skillItems}</ul>
+        </div>
+      )}
     </div>
   );
 }
