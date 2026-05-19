@@ -12,6 +12,10 @@ export default function FormSidebar({
   updateEducation,
   addEducation,
   deleteEducation,
+  experience,
+  updateExperience,
+  addExperience,
+  deleteExperience,
   projects,
   updateProject,
   addProject,
@@ -61,7 +65,12 @@ export default function FormSidebar({
         onClick={() => toggleSectionVisibility("experience")}
         isVisible={isSectionVisible["experience"]}
       >
-        <WorkExperienceForm />
+        <WorkExperienceForm
+          experience={experience}
+          updateExperience={updateExperience}
+          addExperience={addExperience}
+          deleteExperience={deleteExperience}
+        />
       </Section>
       <Section
         title="Projects"

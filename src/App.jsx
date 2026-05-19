@@ -99,6 +99,48 @@ function App() {
     setProjects(projects.filter((proj) => proj.id !== id));
   }
 
+  const [experience, setExperience] = useState([
+    {
+      id: "1",
+      role: "",
+      company: "",
+      startDate: "",
+      endDate: "",
+      description: "",
+    },
+  ]);
+
+  function updateExperience(e, id, section) {
+    const updated = experience.map((exp) => {
+      if (exp.id === id) {
+        const copy = { ...exp };
+        copy[section] = e.target.value;
+        return copy;
+      } else {
+        return exp;
+      }
+    });
+    setExperience(updated);
+  }
+
+  function addExperience() {
+    setExperience([
+      ...experience,
+      {
+        id: crypto.randomUUID(),
+        role: "",
+        company: "",
+        startDate: "",
+        endDate: "",
+        description: "",
+      },
+    ]);
+  }
+
+  function deleteExperience(id) {
+    setExperience(experience.filter((exp) => exp.id !== id));
+  }
+
   return (
     <div>
       <Header />
@@ -110,6 +152,10 @@ function App() {
           updateEducation={updateEducation}
           addEducation={addEducation}
           deleteEducation={deleteEducation}
+          experience={experience}
+          updateExperience={updateExperience}
+          addExperience={addExperience}
+          deleteExperience={deleteExperience}
           projects={projects}
           updateProject={updateProject}
           addProject={addProject}
