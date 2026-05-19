@@ -61,6 +61,44 @@ function App() {
     setEducation(education.filter((edu) => edu.id !== id));
   }
 
+  const [projects, setProjects] = useState([
+    {
+      id: "1",
+      title: "",
+      description: "",
+      link: "",
+    },
+  ]);
+
+  function updateProject(e, id, section) {
+    const updated = projects.map((proj) => {
+      if (proj.id === id) {
+        const copy = { ...proj };
+        copy[section] = e.target.value;
+        return copy;
+      } else {
+        return proj;
+      }
+    });
+    setProjects(updated);
+  }
+
+  function addProject() {
+    setProjects([
+      ...projects,
+      {
+        id: crypto.randomUUID(),
+        title: "",
+        description: "",
+        link: "",
+      },
+    ]);
+  }
+
+  function deleteProject(id) {
+    setProjects(projects.filter((proj) => proj.id !== id));
+  }
+
   return (
     <div>
       <Header />
@@ -72,6 +110,10 @@ function App() {
           updateEducation={updateEducation}
           addEducation={addEducation}
           deleteEducation={deleteEducation}
+          projects={projects}
+          updateProject={updateProject}
+          addProject={addProject}
+          deleteProject={deleteProject}
         />
         <Page />
       </div>

@@ -12,6 +12,10 @@ export default function FormSidebar({
   updateEducation,
   addEducation,
   deleteEducation,
+  projects,
+  updateProject,
+  addProject,
+  deleteProject,
 }) {
   const [isSectionVisible, setIsSectionVisible] = useState({
     personal: true,
@@ -64,7 +68,12 @@ export default function FormSidebar({
         onClick={() => toggleSectionVisibility("projects")}
         isVisible={isSectionVisible["projects"]}
       >
-        <ProjectsForm />
+        <ProjectsForm
+          projects={projects}
+          updateProject={updateProject}
+          addProject={addProject}
+          deleteProject={deleteProject}
+        />
       </Section>
       <Section
         title="Skills"
