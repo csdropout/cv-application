@@ -1,18 +1,30 @@
 import { useState } from "react";
 
-export default function EducationForm({ education, updateEducation }) {
-  return (
-    <>
-      <form>
+export default function EducationForm({
+  education,
+  updateEducation,
+  addEducation,
+  deleteEducation,
+}) {
+  const educationItems = education.map((edu, index) => {
+    return (
+      <form key={edu.id}>
         <div className="form-header">
-          <h2>Education #{1}</h2>
-          <button className="delete-item-button">Delete</button>
+          <h2>Education #{index + 1}</h2>
+          {education.length > 1 && (
+            <button
+              className="delete-item-button"
+              onClick={() => deleteEducation(edu.id)}
+            >
+              Delete
+            </button>
+          )}
         </div>
         <div className="form-row">
           <label>Institution</label>
           <input
             type="text"
-            value={education[0].institution}
+            value={edu.institution}
             onChange={(e) => updateEducation(e, 0, "institution")}
           />
         </div>
@@ -20,7 +32,7 @@ export default function EducationForm({ education, updateEducation }) {
           <label>Field of study</label>
           <input
             type="text"
-            value={education[0].field}
+            value={edu.field}
             onChange={(e) => updateEducation(e, 0, "field")}
           />
         </div>
@@ -28,7 +40,7 @@ export default function EducationForm({ education, updateEducation }) {
           <label>Grade</label>
           <input
             type="text"
-            value={education[0].grade}
+            value={edu.grade}
             onChange={(e) => updateEducation(e, 0, "grade")}
           />
         </div>
@@ -36,7 +48,7 @@ export default function EducationForm({ education, updateEducation }) {
           <label>Start date</label>
           <input
             type="date"
-            value={education[0].startDate}
+            value={edu.startDate}
             onChange={(e) => updateEducation(e, 0, "startDate")}
           />
         </div>
@@ -44,12 +56,18 @@ export default function EducationForm({ education, updateEducation }) {
           <label>End date</label>
           <input
             type="date"
-            value={education[0].endDate}
+            value={edu.endDate}
             onChange={(e) => updateEducation(e, 0, "endDate")}
           />
         </div>
+        {index === education.length - 1 && (
+          <button type="button" onClick={() => addEducation()}>
+            Add education
+          </button>
+        )}
       </form>
-      <button>Add education</button>
-    </>
-  );
+    );
+  });
+
+  return <>{educationItems}</>;
 }

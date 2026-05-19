@@ -10,6 +10,8 @@ export default function FormSidebar({
   updatePersonalDetails,
   education,
   updateEducation,
+  addEducation,
+  deleteEducation,
 }) {
   const [isSectionVisible, setIsSectionVisible] = useState({
     personal: true,
@@ -46,6 +48,8 @@ export default function FormSidebar({
         <EducationForm
           education={education}
           updateEducation={updateEducation}
+          addEducation={addEducation}
+          deleteEducation={deleteEducation}
         />
       </Section>
       <Section

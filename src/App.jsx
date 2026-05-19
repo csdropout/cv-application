@@ -21,6 +21,7 @@ function App() {
 
   const [education, setEducation] = useState([
     {
+      id: "1",
       institution: "",
       field: "",
       grade: "",
@@ -42,6 +43,24 @@ function App() {
     setEducation(updated);
   }
 
+  function addEducation() {
+    setEducation([
+      ...education,
+      {
+        id: crypto.randomUUID(),
+        institution: "",
+        field: "",
+        grade: "",
+        startDate: "",
+        endDate: "",
+      },
+    ]);
+  }
+
+  function deleteEducation(id) {
+    setEducation(education.filter((edu) => edu.id !== id));
+  }
+
   return (
     <div>
       <Header />
@@ -51,6 +70,8 @@ function App() {
           updatePersonalDetails={updatePersonalDetails}
           education={education}
           updateEducation={updateEducation}
+          addEducation={addEducation}
+          deleteEducation={deleteEducation}
         />
         <Page />
       </div>
