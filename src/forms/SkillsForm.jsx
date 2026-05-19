@@ -4,6 +4,9 @@ export default function SkillsForm({ skills, addSkill, deleteSkill }) {
   function submitHandler(e) {
     e.preventDefault();
     const input = document.querySelector("#skill-input");
+    const value = input.value.trim();
+    if (value === "") return;
+
     addSkill(input.value);
     input.value = "";
   }
