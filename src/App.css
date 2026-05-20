@@ -123,6 +123,11 @@ textarea {
   justify-content: space-between;
 }
 
+.cv-item-header h2 {
+  max-inline-size: 70%;
+  overflow-wrap: break-word;
+}
+
 .cv-description {
   white-space: pre-wrap;
 }
