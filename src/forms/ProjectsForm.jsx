@@ -52,7 +52,7 @@ export default function ProjectsForm({
   return (
     <>
       {projectItems}
-      <button type="button" onClick={addProject}>
+      <button className="add-button" type="button" onClick={addProject}>
         Add Project
       </button>
     </>

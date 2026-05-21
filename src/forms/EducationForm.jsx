@@ -69,8 +69,12 @@ export default function EducationForm({
   return (
     <>
       {educationItems}
-      <button type="button" onClick={() => addEducation()}>
-        Add education
+      <button
+        className="add-button"
+        type="button"
+        onClick={() => addEducation()}
+      >
+        Add Education
       </button>
     </>
   );

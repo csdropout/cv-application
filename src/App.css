@@ -67,6 +67,13 @@ textarea {
   resize: vertical;
 }
 
+.add-button {
+  display: block;
+  margin-inline: auto;
+  width: clamp(160px, 50%, 400px);
+  height: clamp(2rem, 3vh, 3rem);
+}
+
 .dropdown-content {
   animation: 0.5s slide-down;
 }

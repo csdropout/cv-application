@@ -67,7 +67,7 @@ export default function WorkExperienceForm({
   return (
     <>
       {experienceItems}
-      <button key="add-button" type="button" onClick={addExperience}>
+      <button className="add-button" type="button" onClick={addExperience}>
         Add Experience
       </button>
     </>
