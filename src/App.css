@@ -1,3 +1,17 @@
+:root {
+  --text: #050315;
+  --background: #fbfbfe;
+  --primary: #2f27ce;
+  --secondary: #dedcff;
+  --secondary-complement: #fdffdc;
+  --accent: #433bff;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--text);
+}
+
 .main-header {
   text-align: center;
   padding: 1rem 0;
@@ -23,9 +37,9 @@
 .form-sidebar {
   display: flex;
   flex-direction: column;
-  background-color: #e6e6e6;
+  background-color: var(--secondary);
   gap: 1rem;
-  padding: 1rem;
+  padding: 1.5rem;
   width: 100%;
   max-width: 400px;
 }
