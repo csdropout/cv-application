@@ -107,6 +107,25 @@ textarea {
   padding: 0.5rem;
 }
 
+.skill-form-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+#skill-input {
+  flex-grow: 1;
+  border-radius: 10px;
+  height: 2.5rem;
+  border: none;
+}
+
+.add-skill-button {
+  border-radius: 10px;
+  width: 80px;
+  height: 2.5rem;
+}
+
 .delete-skill-button {
   border: none;
   border-radius: 50%;

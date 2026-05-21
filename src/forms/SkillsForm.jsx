@@ -28,7 +28,7 @@ export default function SkillsForm({ skills, addSkill, deleteSkill }) {
   return (
     <>
       <form onSubmit={(e) => submitHandler(e)}>
-        <div>
+        <div className="skill-form-row">
           <input id="skill-input" type="text" />
           <button type="submit" className="add-skill-button">
             Add
