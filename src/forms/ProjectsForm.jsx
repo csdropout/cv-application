@@ -46,13 +46,15 @@ export default function ProjectsForm({
             />
           </div>
         </form>
-        {index === projects.length - 1 && (
-          <button type="button" onClick={addProject}>
-            Add Project
-          </button>
-        )}
       </>
     );
   });
-  return <>{projectItems}</>;
+  return (
+    <>
+      {projectItems}
+      <button type="button" onClick={addProject}>
+        Add Project
+      </button>
+    </>
+  );
 }
